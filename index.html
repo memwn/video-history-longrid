@@ -1,0 +1,750 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>История технологий видеозаписи: от магнитной ленты до нейросетей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5E9D6;
+    --bg2:#EAD7B7;
+    --ink:#2E1F14;
+    --muted:#6B5A47;
+    --amber:#D9822B;
+    --terra:#B5532A;
+    --olive:#6B705C;
+    --cream:#FFF7EA;
+    --line:rgba(46,31,20,.14);
+    --card:rgba(255,247,234,.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15;letter-spacing:-.01em}
+
+  /* лёгкое зерно и виньетка в тёплой гамме */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity:.45;mix-blend-mode:multiply;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:49;
+    background:radial-gradient(ellipse at center, transparent 58%, rgba(46,31,20,.18) 100%);
+  }
+
+  /* Прогресс чтения */
+  #progress{
+    position:fixed;top:0;left:0;height:3px;width:0;
+    background:linear-gradient(90deg,var(--amber),var(--terra));
+    z-index:100;transition:width .1s linear;
+  }
+
+  /* Навигация-точки справа */
+  nav.dots{
+    position:fixed;right:18px;top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:12px;z-index:90;
+  }
+  nav.dots a{
+    width:10px;height:10px;border-radius:50%;
+    background:rgba(46,31,20,.22);display:block;
+    transition:all .25s;position:relative;
+  }
+  nav.dots a:hover,nav.dots a.active{background:var(--amber);transform:scale(1.35)}
+  nav.dots a span{
+    position:absolute;right:22px;top:50%;transform:translateY(-50%) translateX(6px);
+    font-size:12px;color:var(--ink);white-space:nowrap;opacity:0;
+    pointer-events:none;transition:all .2s;
+    background:var(--cream);padding:4px 10px;border-radius:6px;border:1px solid var(--line);
+  }
+  nav.dots a:hover span{opacity:1;transform:translateY(-50%) translateX(0)}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{position:relative;padding:14vh 0}
+  .fade{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .fade.in{opacity:1;transform:none}
+
+  /* ОБЛОЖКА */
+  .cover{
+    min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;
+    align-items:center;gap:40px;padding-top:10vh;
+  }
+  .cover h1{font-size:clamp(30px,4vw,58px);font-weight:800}
+  .cover .sub{font-size:clamp(15px,1.5vw,20px);color:var(--muted);margin-top:22px;max-width:46ch}
+
+  /* ТВ-стол справа */
+  .tv-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .tv{
+    width:100%;max-width:420px;aspect-ratio:16/10;border-radius:18px;
+    background:#3a2a1a;border:1px solid var(--line);
+    box-shadow:0 30px 60px rgba(46,31,20,.35), inset 0 0 60px rgba(0,0,0,.55);
+    position:relative;overflow:hidden;
+  }
+  .tv::after{
+    content:"";position:absolute;inset:0;border-radius:18px;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);
+    pointer-events:none;
+  }
+  .tv .screen{
+    position:absolute;inset:10px;border-radius:12px;overflow:hidden;
+    background:linear-gradient(135deg,#5a4326,#2a1c10);
+    animation:tvpan 9s ease-in-out infinite alternate;
+  }
+  @keyframes tvpan{0%{background-position:0 0}100%{background-position:100% 100%}}
+  .tv .screen::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 40%,rgba(242,169,59,.45),transparent 55%),
+               radial-gradient(circle at 70% 60%,rgba(181,83,42,.4),transparent 55%);
+    mix-blend-mode:screen;animation:flicker 3.5s infinite;
+  }
+  @keyframes flicker{0%,100%{opacity:.9}50%{opacity:.6}}
+  .tv .stand{width:120px;height:10px;border-radius:0 0 12px 12px;background:#3a2a1a;margin-top:-4px}
+  .tv-wrap .caption{font-size:13px;color:var(--muted);text-align:center}
+
+  /* ТАЙМЛАЙН */
+  .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+  .timeline a{
+    text-decoration:none;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 14px;transition:all .25s;display:flex;flex-direction:column;gap:8px;
+    min-height:120px;
+  }
+  .timeline a:hover{border-color:var(--amber);transform:translateY(-4px);background:rgba(217,130,43,.12)}
+  .timeline .yr{font-size:12px;color:var(--terra);letter-spacing:.1em;font-weight:600}
+  .timeline .tt{font-size:14px;font-weight:600;line-height:1.3}
+
+  .kicker{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--terra);font-weight:600;margin-bottom:8px;
+  }
+
+  /* ЧАСТИ */
+  .part-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .part-head.reverse .txt{order:2}
+  .part-head .txt h2{font-size:clamp(24px,3vw,42px);margin-bottom:18px}
+  .part-head .txt p{color:var(--muted);font-size:clamp(15px,1.35vw,18px);margin-bottom:14px}
+  .part-head .pic{
+    aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+    background:linear-gradient(135deg,#EAD7B7,#D9C39C);display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .part-head .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .part-head .pic .ph{font-size:13px;color:var(--muted);text-align:center;padding:20px}
+
+  .fact{
+    margin-top:36px;background:linear-gradient(135deg,rgba(217,130,43,.14),rgba(107,112,92,.10));
+    border:1px solid var(--line);border-radius:18px;padding:28px 30px;
+  }
+  .fact .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:10px;font-weight:600}
+  .fact p{color:var(--ink);font-size:clamp(15px,1.4vw,18px)}
+
+  /* Галерея */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+  .gallery .g{
+    aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+    background:linear-gradient(135deg,#EAD7B7,#D9C39C);display:flex;align-items:center;justify-content:center;
+    transition:transform .3s;
+  }
+  .gallery .g:hover{transform:scale(1.03)}
+  .gallery .g img{width:100%;height:100%;object-fit:cover;display:block}
+  .gallery .g .ph{font-size:11px;color:var(--muted);text-align:center;padding:10px}
+
+  /* Интерактивы */
+  .interactive{
+    margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;
+  }
+  .interactive h3{font-size:clamp(18px,2vw,26px);margin-bottom:8px}
+  .interactive .hint{color:var(--muted);font-size:14px;margin-bottom:22px}
+
+  /* VHS tracking */
+  .vhs{position:relative;max-width:640px;margin:0 auto;border-radius:14px;overflow:hidden;background:#1c130a;aspect-ratio:16/9}
+  .vhs .frame{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 50% 50%,#5a4326,#1c130a 70%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);
+    filter:blur(6px) contrast(1.2) saturate(.6);
+    transition:filter .15s linear;
+  }
+  .vhs .frame::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 2px,transparent 2px 6px);
+    mix-blend-mode:overlay;
+    opacity:var(--noise,1);
+    transition:opacity .15s linear;
+  }
+  .vhs .label{
+    position:absolute;left:12px;bottom:10px;font-size:12px;letter-spacing:.14em;
+    color:#ffcf7a;text-shadow:0 0 8px rgba(0,0,0,.8);font-weight:600;
+  }
+  .track-row{display:flex;align-items:center;gap:16px;margin-top:22px;max-width:640px;margin-left:auto;margin-right:auto}
+  .track-row label{font-size:12px;letter-spacing:.16em;color:var(--terra);text-transform:uppercase;white-space:nowrap;font-weight:600}
+  .track-row input[type=range]{
+    -webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:999px;
+    background:linear-gradient(90deg,var(--amber),var(--terra));outline:none;
+  }
+  .track-row input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+    background:var(--cream);border:3px solid var(--amber);cursor:pointer;
+    box-shadow:0 0 0 4px rgba(217,130,43,.25);
+  }
+
+  /* Слайдер аналог vs цифра */
+  .compare{position:relative;max-width:760px;margin:0 auto;border-radius:14px;overflow:hidden;aspect-ratio:16/9;user-select:none;touch-action:none;cursor:ew-resize}
+  .compare .layer{position:absolute;inset:0}
+  .compare .analog{
+    background:
+      radial-gradient(circle at 40% 45%,#5a4326,#1c130a 75%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 2px,transparent 2px 5px);
+    filter:blur(3px) saturate(.5) contrast(.9);
+  }
+  .compare .digital{
+    background:
+      radial-gradient(circle at 60% 55%,#ffd59a,#D9822B 40%,#6B705C 90%);
+    filter:saturate(1.3) contrast(1.1);
+    clip-path:inset(0 0 0 50%);
+  }
+  .compare .divider{
+    position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--cream);
+    box-shadow:0 0 14px rgba(255,247,234,.8);transform:translateX(-50%);pointer-events:none;
+  }
+  .compare .divider::after{
+    content:"⇄";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;
+    box-shadow:0 6px 18px rgba(46,31,20,.35);
+  }
+  .compare .tag{position:absolute;top:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+  .compare .tag.l{left:14px;color:#ffcf7a;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .compare .tag.r{right:14px;color:#2E1F14;text-shadow:0 1px 6px rgba(255,247,234,.6)}
+
+  /* Калькулятор памяти */
+  .calc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .calc-btns button{
+    font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
+    padding:10px 18px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--ink);transition:all .2s;
+  }
+  .calc-btns button.active{background:var(--amber);color:#2E1F14;border-color:var(--amber)}
+  .calc-result{
+    display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;
+    background:rgba(255,247,234,.7);border-radius:16px;padding:22px;border:1px solid var(--line);
+  }
+  .calc-visual{height:150px;display:flex;align-items:center;justify-content:center}
+  .calc-desc h4{font-size:18px;margin-bottom:8px}
+  .calc-desc p{color:var(--muted);font-size:15px}
+
+  /* Мини-тест камера/ИИ */
+  .guess{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .guess .card{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#1c130a}
+  .guess .vid{aspect-ratio:16/10;position:relative;overflow:hidden}
+  .guess .vid .loop{position:absolute;inset:0;animation:loopmove 6s ease-in-out infinite alternate}
+  .guess .vid.v1 .loop{background:radial-gradient(circle at 30% 40%,#D9822Baa,#3a2a1a 70%)}
+  .guess .vid.v2 .loop{background:radial-gradient(circle at 70% 60%,#6B705Caa,#3a2a1a 70%)}
+  .guess .vid.v3 .loop{background:radial-gradient(circle at 50% 30%,#B5532Aaa,#3a2a1a 70%)}
+  @keyframes loopmove{0%{transform:scale(1.05) translate(0,0)}100%{transform:scale(1.15) translate(-6px,4px)}}
+  .guess .btns{display:flex;gap:8px;padding:12px}
+  .guess .btns button{
+    flex:1;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    padding:8px;border-radius:10px;border:1px solid rgba(255,247,234,.25);
+    background:transparent;color:var(--cream);transition:all .2s;
+  }
+  .guess .btns button:hover{border-color:var(--amber)}
+  .guess .btns button.ok{background:rgba(107,112,92,.4);border-color:var(--olive);color:var(--cream)}
+  .guess .btns button.no{background:rgba(181,83,42,.45);border-color:var(--terra);color:var(--cream)}
+  .guess .res{padding:0 12px 12px;font-size:12px;color:#EAD7B7;min-height:34px}
+
+  /* Квиз */
+  .quiz{margin-top:30px;display:flex;flex-direction:column;gap:18px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .q .qt{font-weight:600;margin-bottom:12px;font-size:16px}
+  .q .opts{display:flex;flex-direction:column;gap:8px}
+  .q .opts button{
+    text-align:left;font-family:inherit;font-size:14px;cursor:pointer;
+    padding:10px 14px;border-radius:10px;border:1px solid var(--line);
+    background:transparent;color:var(--ink);transition:all .2s;
+  }
+  .q .opts button:hover{border-color:var(--amber)}
+  .q .opts button.ok{background:rgba(107,112,92,.22);border-color:var(--olive)}
+  .q .opts button.no{background:rgba(181,83,42,.18);border-color:var(--terra)}
+  .quiz-result{margin-top:8px;font-size:15px;color:var(--terra);font-weight:600;min-height:24px}
+
+  /* Музеи */
+  .museums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .museum{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;
+    transition:all .25s;text-decoration:none;color:var(--ink);display:block;
+  }
+  .museum:hover{border-color:var(--amber);transform:translateY(-4px)}
+  .museum .city{font-size:12px;color:var(--terra);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+  .museum h4{font-size:16px;margin-bottom:8px;font-family:'Inter',sans-serif;font-weight:600}
+  .museum p{font-size:13px;color:var(--muted)}
+
+  /* Финал */
+  .final{text-align:center;padding:18vh 0}
+  .final h2{font-size:clamp(26px,3.4vw,46px);margin-bottom:24px}
+  .final blockquote{
+    max-width:60ch;margin:0 auto;font-size:clamp(16px,1.6vw,22px);
+    color:var(--muted);font-style:italic;border-left:2px solid var(--amber);padding-left:20px;text-align:left;
+  }
+  .final blockquote strong{color:var(--ink);font-style:normal}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted);font-size:13px}
+
+  /* Адаптив */
+  @media(max-width:900px){
+    .cover{grid-template-columns:1fr;padding-top:14vh}
+    .part-head{grid-template-columns:1fr}
+    .part-head.reverse .txt{order:0}
+    .timeline{grid-template-columns:1fr 1fr}
+    .gallery{grid-template-columns:1fr 1fr}
+    .guess{grid-template-columns:1fr}
+    .museums{grid-template-columns:1fr}
+    .calc-result{grid-template-columns:1fr}
+    nav.dots{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav class="dots" aria-label="Навигация по частям">
+  <a href="#cover" class="active"><span>Обложка</span></a>
+  <a href="#timeline"><span>Таймлайн</span></a>
+  <a href="#p1"><span>Эпоха аналога</span></a>
+  <a href="#p2"><span>VHS vs Betamax</span></a>
+  <a href="#p3"><span>DVD и цифра</span></a>
+  <a href="#p4"><span>Смартфоны и YouTube</span></a>
+  <a href="#p5"><span>Эпоха ИИ</span></a>
+  <a href="#final"><span>Заключение</span></a>
+</nav>
+
+<!-- ОБЛОЖКА -->
+<section id="cover" class="wrap">
+  <div class="cover">
+    <div>
+      <h1>История технологий видеозаписи: от магнитной ленты до нейросетей</h1>
+      <p class="sub">Как мы прошли путь от тяжеленных катушек с плёнкой, которые были доступны только телестудиям, до генерации видео по текстовому запросу без всякой камеры.</p>
+    </div>
+    <div class="tv-wrap">
+      <div class="tv">
+        <div class="screen"></div>
+      </div>
+      <div class="stand"></div>
+      <div class="caption">Кадры из старых фильмов · эфир продолжается</div>
+    </div>
+  </div>
+</section>
+
+<!-- ТАЙМЛАЙН -->
+<section id="timeline" class="wrap fade">
+  <div class="kicker">Таймлайн</div>
+  <h2 style="font-size:clamp(24px,3vw,40px)">Пять эпох одной технологии</h2>
+  <div class="timeline">
+    <a href="#p1"><span class="yr">1950-е</span><span class="tt">Эпоха «Аналога»: магнитная лента</span></a>
+    <a href="#p2"><span class="yr">1970–80-е</span><span class="tt">Война форматов: VHS против Betamax</span></a>
+    <a href="#p3"><span class="yr">2000-е</span><span class="tt">Цифровая революция: DVD</span></a>
+    <a href="#p4"><span class="yr">2010-е</span><span class="tt">Видео в кармане: смартфоны и YouTube</span></a>
+    <a href="#p5"><span class="yr">2020-е</span><span class="tt">Эпоха ИИ: видео без камеры</span></a>
+  </div>
+</section>
+
+<!-- ЧАСТЬ 1 -->
+<section id="p1" class="wrap fade">
+  <div class="part-head">
+    <div class="txt">
+      <h2>Эпоха «Аналога»: Магнитная лента</h2>
+      <p>В 1950-х годах видеозапись выглядела совсем не так, как мы привыкли. Сигнал записывался на магнитный слой огромных катушек с лентой. Картинка получалась зернистой и не слишком чёткой, а сами бобины весили так много, что управляться с ними в одиночку было непросто.</p>
+      <p>Работать с таким форматом было настоящим испытанием для телеинженеров. Запись нельзя было быстро перемотать в нужное место, тонкая лента периодически рвалась прямо во время эфира, а со временем магнитный слой осыпался, и ценные кадры стирались навсегда.</p>
+    </div>
+    <div class="pic"><img src="https://picsum.photos/800/600?random=11" alt="Съёмки в 1950-х" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото: съёмки в 1950-х</div>'"></div>
+  </div>
+  <div class="fact">
+    <div class="k">Интересный факт: машина по цене автомобиля</div>
+    <p>Первые видеомагнитофоны (например, знаменитый Ampex) весили десятки и сотни килограммов, занимали половину комнаты и стоили как новый автомобиль. О покупке домой не могло быть и речи — такие аппараты стояли исключительно на крупных телестудиях.</p>
+  </div>
+  <div class="gallery">
+    <div class="g"><img src="https://picsum.photos/500/500?random=21" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Катушка с лентой</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=22" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Телестудия</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=23" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Магнитофон Ampex</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=24" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Инженер за работой</div>'"></div>
+  </div>
+</section>
+
+<!-- ЧАСТЬ 2 -->
+<section id="p2" class="wrap fade">
+  <div class="part-head reverse">
+    <div class="txt">
+      <h2>Война форматов: VHS против Betamax</h2>
+      <p>В 1970-х годах инженеры спрятали капризную магнитную ленту внутрь пластикового корпуса — так на свет появились видеокассеты. Впервые в истории видео перестало быть привилегией телеканалов и пришло в обычные квартиры.</p>
+      <p>Люди начали массово записывать любимые телепередачи, обмениваться фильмами и снимать семейную хронику на первые бытовые камеры. Видеомагнитофон мгновенно превратился в главный центр притяжения в каждой гостиной, открыв эпоху домашних кинопросмотров и видеопрокатов.</p>
+    </div>
+    <div class="pic"><img src="https://picsum.photos/800/600?random=31" alt="VHS и Betamax" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото: видеокассеты VHS и Betamax</div>'"></div>
+  </div>
+  <div class="gallery">
+    <div class="g"><img src="https://picsum.photos/500/500?random=32" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Кассета VHS</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=33" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Видеомагнитофон</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=34" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Видеопрокат</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=35" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Домашний просмотр</div>'"></div>
+  </div>
+
+  <!-- Интерактив: трекинг VHS -->
+  <div class="interactive">
+    <h3>Настрой трекинг</h3>
+    <p class="hint">Потяни ползунок TRACKING, чтобы выровнять изображение и увидеть скрытый кадр из культового фильма 80-х.</p>
+    <div class="vhs">
+      <div class="frame" id="vhsFrame"></div>
+      <div class="label" id="vhsLabel">TRACKING: --</div>
+    </div>
+    <div class="track-row">
+      <label for="tracking">Tracking</label>
+      <input type="range" id="tracking" min="0" max="100" value="0">
+    </div>
+  </div>
+</section>
+
+<!-- ЧАСТЬ 3 -->
+<section id="p3" class="wrap fade">
+  <div class="part-head">
+    <div class="txt">
+      <h2>Цифровая революция: DVD и первые цифровые камеры</h2>
+      <p>На рубеже веков видео перестало быть магнитным. На смену громоздким кассетам пришли блестящие лазерные диски DVD и компактные цифровые кассеты MiniDV, где изображение записывалось уже не магнитными волнами, а цифровым сигналом.</p>
+      <p>Вместе с лентой исчезли и вечные спутники аналоговой эпохи — рябь, полосы и «снег» на экране. Качество картинки стало идеальным, а перематывать фильм на нужную сцену теперь можно было мгновенно, одним нажатием кнопки на пульте.</p>
+    </div>
+    <div class="pic"><img src="https://picsum.photos/800/600?random=41" alt="DVD и MiniDV" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото: DVD-диск и кассета MiniDV</div>'"></div>
+  </div>
+  <div class="fact">
+    <div class="k">Интересный факт: рождение файла</div>
+    <p>Переход на цифру стал поворотным моментом в истории медиа: именно тогда видео отвязалось от физического носителя и превратилось в компьютерные данные. Файлы, которые можно скопировать тысячу раз без единой потери качества.</p>
+  </div>
+  <div class="gallery">
+    <div class="g"><img src="https://picsum.photos/500/500?random=42" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>DVD-диск</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=43" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Цифровая камера</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=44" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>MiniDV</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=45" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Пульт DVD</div>'"></div>
+  </div>
+
+  <!-- Интерактив: сравнение аналог vs цифра -->
+  <div class="interactive">
+    <h3>Аналог vs Цифра</h3>
+    <p class="hint">Потяни шторку, чтобы сравнить размытое изображение с VHS и эталонную резкость DVD.</p>
+    <div class="compare" id="compare">
+      <div class="layer analog"></div>
+      <div class="layer digital" id="digitalLayer"></div>
+      <div class="divider" id="divider"></div>
+      <div class="tag l">Аналог · VHS</div>
+      <div class="tag r">Цифра · DVD</div>
+    </div>
+  </div>
+</section>
+
+<!-- ЧАСТЬ 4 -->
+<section id="p4" class="wrap fade">
+  <div class="part-head reverse">
+    <div class="txt">
+      <h2>Видео в кармане: Смартфоны и YouTube</h2>
+      <p>В 2000-х годах случилась настоящая демократизация съёмки: мобильный телефон объединился с камерой, а появление YouTube подарило каждому человеку собственную телестудию. Записывать и показывать видео миру теперь мог абсолютно любой, у кого в кармане лежал смартфон.</p>
+      <p>Видео окончательно превратилось в лёгкий поток данных. Ролики научились сжимать без заметной потери качества, за секунду загружать в облако и отправлять друзьям в мессенджерах на другой конец света. Мы перестали заставлять полки коробками с кассетами и дисками — вся наша видеотека переехала в цифру.</p>
+    </div>
+    <div class="pic"><img src="https://picsum.photos/800/600?random=51" alt="Смартфон и YouTube" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото: смартфон с YouTube</div>'"></div>
+  </div>
+  <div class="gallery">
+    <div class="g"><img src="https://picsum.photos/500/500?random=52" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Смартфон</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=53" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>YouTube 2010</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=54" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Облако</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=55" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Видеоблогер</div>'"></div>
+  </div>
+
+  <!-- Интерактив: калькулятор памяти -->
+  <div class="interactive">
+    <h3>Где хранится ваша память?</h3>
+    <p class="hint">Выбери год и посмотри, сколько места заняли бы 100 часов семейного видео.</p>
+    <div class="calc-btns">
+      <button data-year="1985" class="active">1985</button>
+      <button data-year="2002">2002</button>
+      <button data-year="2015">2015</button>
+    </div>
+    <div class="calc-result">
+      <div class="calc-visual" id="calcVisual"></div>
+      <div class="calc-desc">
+        <h4 id="calcTitle"></h4>
+        <p id="calcText"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЧАСТЬ 5 -->
+<section id="p5" class="wrap fade">
+  <div class="part-head">
+    <div class="txt">
+      <h2>Эпоха ИИ: Видео без камеры</h2>
+      <p>В 2020-х годах индустрия пережила самый радикальный перелом со времён изобретения кинематографа. Нейросети вроде Sora, Runway и их наследников научились генерировать фотореалистичные ролики просто по текстовому описанию. Чтобы снять кино, больше не нужны ни актёры, ни свет, ни сама камера.</p>
+      <p>Видео сделало полный круг и вернулось к своей чисто математической сути. Сегодня кадр на экране — это уже не обязательно отпечаток реального света на плёнке или матрице. Это просто набор нулей и единиц, сгенерированный алгоритмом по вашей фантазии.</p>
+    </div>
+    <div class="pic"><img src="https://picsum.photos/800/600?random=61" alt="Эпоха ИИ" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото: генерация видео нейросетью</div>'"></div>
+  </div>
+  <div class="fact">
+    <div class="k">Где граница реальности?</div>
+    <p>Если любой сюжет, репортаж или историческую сцену можно сгенерировать строчкой кода за пару минут, что теперь считать реальностью? И можем ли мы по-прежнему безоговорочно верить своим глазам, глядя на экран?</p>
+  </div>
+  <div class="gallery">
+    <div class="g"><img src="https://picsum.photos/500/500?random=62" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Промпт</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=63" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Sora / Runway</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=64" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Нейросеть</div>'"></div>
+    <div class="g"><img src="https://picsum.photos/500/500?random=65" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Кадр из генерации</div>'"></div>
+  </div>
+
+  <!-- Интерактив: камера или нейросеть -->
+  <div class="interactive">
+    <h3>Камера или нейросеть?</h3>
+    <p class="hint">Три коротких фрагмента. Угадай, какой снят оператором, а какой сгенерирован ИИ.</p>
+    <div class="guess" id="guess">
+      <div class="card" data-answer="ai">
+        <div class="vid v1"><div class="loop"></div></div>
+        <div class="btns"><button data-guess="cam">Камера</button><button data-guess="ai">Нейросеть</button></div>
+        <div class="res"></div>
+      </div>
+      <div class="card" data-answer="cam">
+        <div class="vid v2"><div class="loop"></div></div>
+        <div class="btns"><button data-guess="cam">Камера</button><button data-guess="ai">Нейросеть</button></div>
+        <div class="res"></div>
+      </div>
+      <div class="card" data-answer="ai">
+        <div class="vid v3"><div class="loop"></div></div>
+        <div class="btns"><button data-guess="cam">Камера</button><button data-guess="ai">Нейросеть</button></div>
+        <div class="res"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЗАКЛЮЧЕНИЕ -->
+<section id="final" class="wrap fade">
+  <div class="kicker">Заключение</div>
+  <h2 style="font-size:clamp(24px,3vw,40px);margin-bottom:20px">Проверь себя: от магнита до нейросети</h2>
+
+  <div class="quiz" id="quiz">
+    <div class="q" data-correct="0">
+      <div class="qt">1. Какой формат победил в «войне форматов» 1970–1980-х годов?</div>
+      <div class="opts">
+        <button>VHS</button><button>Betamax</button><button>MiniDV</button>
+      </div>
+    </div>
+    <div class="q" data-correct="0">
+      <div class="qt">2. Почему первые видеомагнитофоны (например, Ampex) не продавались для дома?</div>
+      <div class="opts">
+        <button>Они весили десятки килограммов и стоили как автомобиль</button>
+        <button>Их запрещали продавать</button>
+        <button>Для них не было фильмов</button>
+      </div>
+    </div>
+    <div class="q" data-correct="0">
+      <div class="qt">3. Что стало главным преимуществом перехода на DVD и цифру?</div>
+      <div class="opts">
+        <button>Отсутствие помех и мгновенная перемотка</button>
+        <button>Диски можно было сгибать</button>
+        <button>На них помещалось 100 часов видео</button>
+      </div>
+    </div>
+    <div class="q" data-correct="0">
+      <div class="qt">4. Что нужно для создания видео в эпоху нейросетей (Sora, Runway)?</div>
+      <div class="opts">
+        <button>Только текстовое описание (промпт)</button>
+        <button>Магнитная лента</button>
+        <button>Профессиональный камкордер</button>
+      </div>
+    </div>
+    <div class="quiz-result" id="quizResult"></div>
+  </div>
+
+  <h2 style="font-size:clamp(22px,2.6vw,34px);margin:60px 0 6px">Музеи, где можно увидеть технику</h2>
+  <div class="museums">
+    <a class="museum" href="#" target="_blank" rel="noopener">
+      <div class="city">Москва</div><h4>Музей телевидения и радио</h4><p>Коллекция студийной техники, включая первые видеомагнитофоны.</p>
+    </a>
+    <a class="museum" href="#" target="_blank" rel="noopener">
+      <div class="city">Санкт-Петербург</div><h4>Музей кино и видеотехники</h4><p>От киноплёнки до бытовых видеокассет и DVD.</p>
+    </a>
+    <a class="museum" href="#" target="_blank" rel="noopener">
+      <div class="city">Интернет</div><h4>Виртуальные коллекции</h4><p>Онлайн-архивы форматов VHS, Betamax и MiniDV.</p>
+    </a>
+  </div>
+
+  <div class="final">
+    <h2>От физики к чистой математике</h2>
+    <blockquote>От тяжёлых катушек с магнитной лентой до генерации видео искусственным интеллектом — мы прошли огромный путь от законов физики к чистой математике и цифровому коду.<br><br><strong>«Технологии меняются, но суть остаётся — мы хотим сохранять моменты. Просто теперь для этого нам не нужна плёнка».</strong></blockquote>
+  </div>
+</section>
+
+<footer>Лонгрид · История технологий видеозаписи · учебный проект</footer>
+
+<script>
+/* ---------- Прогресс чтения ---------- */
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const p = h > 0 ? (window.scrollY / h) * 100 : 0;
+  progress.style.width = p + '%';
+});
+
+/* ---------- Появление секций ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('in');
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+/* ---------- Активная точка в навигации ---------- */
+const dotLinks = document.querySelectorAll('nav.dots a');
+const sections = [...dotLinks].map(a => document.querySelector(a.getAttribute('href')));
+const dotIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = '#' + e.target.id;
+      dotLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => s && dotIO.observe(s));
+
+/* ---------- VHS tracking ---------- */
+const tracking = document.getElementById('tracking');
+const vhsFrame = document.getElementById('vhsFrame');
+const vhsLabel = document.getElementById('vhsLabel');
+tracking.addEventListener('input', () => {
+  const v = +tracking.value;
+  const t = v / 100;
+  const blur = 8 * (1 - t);
+  const noise = 1 - t;
+  vhsFrame.style.filter = `blur(${blur}px) contrast(${1.2 - 0.2*t}) saturate(${0.6 + 0.4*t})`;
+  vhsFrame.style.setProperty('--noise', noise);
+  vhsLabel.textContent = 'TRACKING: ' + (t >= 0.92 ? 'LOCKED · кадр найден' : Math.round(v));
+});
+
+/* ---------- Слайдер аналог/цифра ---------- */
+const compare = document.getElementById('compare');
+const digitalLayer = document.getElementById('digitalLayer');
+const divider = document.getElementById('divider');
+let dragging = false;
+function setCompare(clientX) {
+  const rect = compare.getBoundingClientRect();
+  let x = (clientX - rect.left) / rect.width;
+  x = Math.max(0, Math.min(1, x));
+  const pct = x * 100;
+  digitalLayer.style.clipPath = `inset(0 0 0 ${pct}%)`;
+  divider.style.left = pct + '%';
+}
+compare.addEventListener('pointerdown', (e) => { dragging = true; compare.setPointerCapture(e.pointerId); setCompare(e.clientX); });
+compare.addEventListener('pointermove', (e) => { if (dragging) setCompare(e.clientX); });
+compare.addEventListener('pointerup', () => { dragging = false; });
+compare.addEventListener('pointercancel', () => { dragging = false; });
+
+/* ---------- Калькулятор памяти ---------- */
+const calcData = {
+  1985: {
+    title: '1985 · Книжный шкаф с VHS',
+    text: '100 часов семейного видео — это целый книжный шкаф с кассетами VHS. Полки ломятся, а чтобы найти нужный момент, придётся долго перематывать.',
+    visual: `<svg viewBox="0 0 200 150" width="200" height="150">
+      <rect x="20" y="20" width="160" height="120" rx="6" fill="#EAD7B7" stroke="#D9822B" stroke-width="2"/>
+      <rect x="20" y="55" width="160" height="4" fill="#D9822B"/>
+      <rect x="20" y="90" width="160" height="4" fill="#D9822B"/>
+      ${Array.from({length: 7}).map((_,i)=>`<rect x="${28+i*20}" y="28" width="14" height="24" rx="2" fill="#B5532A"/>`).join('')}
+      ${Array.from({length: 7}).map((_,i)=>`<rect x="${28+i*20}" y="63" width="14" height="24" rx="2" fill="#D9822B"/>`).join('')}
+      ${Array.from({length: 7}).map((_,i)=>`<rect x="${28+i*20}" y="98" width="14" height="24" rx="2" fill="#6B705C"/>`).join('')}
+    </svg>`
+  },
+  2002: {
+    title: '2002 · Стопка DVD-дисков',
+    text: 'Те же 100 часов — уже стопка DVD-дисков. Компактно, но всё ещё физические носители, которые можно поцарапать.',
+    visual: `<svg viewBox="0 0 200 150" width="200" height="150">
+      ${Array.from({length: 6}).map((_,i)=>`<ellipse cx="100" cy="${120-i*14}" rx="60" ry="10" fill="none" stroke="${i%2?'#6B705C':'#D9822B'}" stroke-width="2"/>`).join('')}
+      <ellipse cx="100" cy="48" rx="60" ry="10" fill="#EAD7B7" stroke="#D9822B" stroke-width="2"/>
+      <ellipse cx="100" cy="48" rx="12" ry="4" fill="#F5E9D6" stroke="#D9822B" stroke-width="1.5"/>
+    </svg>`
+  },
+  2015: {
+    title: '2015 · Облако',
+    text: '100 часов семейного видео — крошечная иконка в облачном хранилище. Никаких полок: всё доступно с любого устройства.',
+    visual: `<svg viewBox="0 0 200 150" width="200" height="150">
+      <path d="M60 95 a28 28 0 0 1 6-55 a36 36 0 0 1 68 10 a24 24 0 0 1 6 45 z" fill="#EAD7B7" stroke="#6B705C" stroke-width="2"/>
+      <circle cx="100" cy="72" r="8" fill="#6B705C" opacity=".8"/>
+      <path d="M96 72 l3 3 l6 -7" stroke="#F5E9D6" stroke-width="2" fill="none"/>
+    </svg>`
+  }
+};
+const calcVisual = document.getElementById('calcVisual');
+const calcTitle = document.getElementById('calcTitle');
+const calcText = document.getElementById('calcText');
+function renderCalc(year) {
+  const d = calcData[year];
+  calcVisual.innerHTML = d.visual;
+  calcTitle.textContent = d.title;
+  calcText.textContent = d.text;
+}
+document.querySelectorAll('.calc-btns button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.calc-btns button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCalc(btn.dataset.year);
+  });
+});
+renderCalc(1985);
+
+/* ---------- Мини-тест камера/ИИ ---------- */
+document.querySelectorAll('#guess .card').forEach(card => {
+  const correct = card.dataset.answer;
+  const res = card.querySelector('.res');
+  card.querySelectorAll('.btns button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const guess = btn.dataset.guess;
+      card.querySelectorAll('.btns button').forEach(b => b.classList.remove('ok','no'));
+      if (guess === correct) {
+        btn.classList.add('ok');
+        res.textContent = correct === 'ai' ? 'Верно! Это сгенерировала нейросеть.' : 'Верно! Это реальная съёмка.';
+      } else {
+        btn.classList.add('no');
+        res.textContent = correct === 'ai' ? 'Мимо: этот ролик сгенерирован ИИ.' : 'Мимо: этот ролик снят камерой.';
+      }
+    });
+  });
+});
+
+/* ---------- Квиз ---------- */
+const quiz = document.getElementById('quiz');
+const quizResult = document.getElementById('quizResult');
+let answered = 0, correctCount = 0;
+quiz.querySelectorAll('.q').forEach(q => {
+  const correctIdx = +q.dataset.correct;
+  const buttons = q.querySelectorAll('.opts button');
+  buttons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      if (q.dataset.done) return;
+      q.dataset.done = '1';
+      answered++;
+      if (idx === correctIdx) { btn.classList.add('ok'); correctCount++; }
+      else {
+        btn.classList.add('no');
+        buttons[correctIdx].classList.add('ok');
+      }
+      if (answered === quiz.querySelectorAll('.q').length) {
+        quizResult.textContent = `Результат: ${correctCount} из ${answered} правильных.`;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
