@@ -20,6 +20,8 @@ html
     --cream:#FFF7EA;
     --line:rgba(46,31,20,.14);
     --card:rgba(255,247,234,.55);
+    --wood:#8B5E34;
+    --wood2:#6E4525;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -32,7 +34,6 @@ html
   }
   h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15;letter-spacing:-.01em}
 
-  /* лёгкое зерно и виньетка в тёплой гамме */
   body::before{
     content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
@@ -43,14 +44,12 @@ html
     background:radial-gradient(ellipse at center, transparent 58%, rgba(46,31,20,.18) 100%);
   }
 
-  /* Прогресс чтения */
   #progress{
     position:fixed;top:0;left:0;height:3px;width:0;
     background:linear-gradient(90deg,var(--amber),var(--terra));
     z-index:100;transition:width .1s linear;
   }
 
-  /* Навигация-точки справа */
   nav.dots{
     position:fixed;right:18px;top:50%;transform:translateY(-50%);
     display:flex;flex-direction:column;gap:12px;z-index:90;
@@ -70,28 +69,38 @@ html
   nav.dots a:hover span{opacity:1;transform:translateY(-50%) translateX(0)}
 
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  section{position:relative;padding:14vh 0}
+  section{position:relative;padding:6vh 0}
   .fade{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
   .fade.in{opacity:1;transform:none}
 
-  /* ОБЛОЖКА */
+  /* ОБЛОЖКА: стол + телевизор */
   .cover{
-    min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;
-    align-items:center;gap:40px;padding-top:10vh;
+    min-height:90vh;display:grid;grid-template-columns:1.05fr 1fr;
+    align-items:center;gap:40px;padding-top:6vh;
   }
-  .cover h1{font-size:clamp(30px,4vw,58px);font-weight:800}
-  .cover .sub{font-size:clamp(15px,1.5vw,20px);color:var(--muted);margin-top:22px;max-width:46ch}
+  .cover .text{
+    position:relative;background:linear-gradient(180deg,var(--wood),var(--wood2));
+    border-radius:18px;padding:38px 34px;color:var(--cream);
+    box-shadow:0 24px 50px rgba(46,31,20,.35), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .cover .text::before{
+    content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
+    background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 10px);
+    opacity:.5;
+  }
+  .cover h1{font-size:clamp(26px,3.4vw,50px);font-weight:800;position:relative}
+  .cover .sub{font-size:clamp(14px,1.3vw,18px);color:#F3E3C8;margin-top:18px;max-width:46ch;position:relative}
 
-  /* ТВ-стол справа */
-  .tv-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+  /* Телевизор на столе */
+  .tv-wrap{display:flex;flex-direction:column;align-items:center;gap:0}
   .tv{
-    width:100%;max-width:420px;aspect-ratio:16/10;border-radius:18px;
+    width:100%;max-width:420px;aspect-ratio:16/10;border-radius:18px 18px 8px 8px;
     background:#3a2a1a;border:1px solid var(--line);
-    box-shadow:0 30px 60px rgba(46,31,20,.35), inset 0 0 60px rgba(0,0,0,.55);
-    position:relative;overflow:hidden;
+    box-shadow:0 24px 48px rgba(46,31,20,.4), inset 0 0 60px rgba(0,0,0,.55);
+    position:relative;overflow:hidden;z-index:2;
   }
   .tv::after{
-    content:"";position:absolute;inset:0;border-radius:18px;
+    content:"";position:absolute;inset:0;border-radius:18px 18px 8px 8px;
     background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);
     pointer-events:none;
   }
@@ -108,33 +117,45 @@ html
     mix-blend-mode:screen;animation:flicker 3.5s infinite;
   }
   @keyframes flicker{0%,100%{opacity:.9}50%{opacity:.6}}
-  .tv .stand{width:120px;height:10px;border-radius:0 0 12px 12px;background:#3a2a1a;margin-top:-4px}
-  .tv-wrap .caption{font-size:13px;color:var(--muted);text-align:center}
+  .tv-legs{display:flex;gap:60px;z-index:1;margin-top:-6px}
+  .tv-legs span{width:14px;height:26px;background:#3a2a1a;border-radius:0 0 6px 6px;box-shadow:0 6px 10px rgba(0,0,0,.25)}
+  .tv-table{
+    width:100%;max-width:460px;height:18px;border-radius:8px;
+    background:linear-gradient(180deg,var(--wood),var(--wood2));
+    box-shadow:0 10px 20px rgba(46,31,20,.3);
+    margin-top:0;
+  }
+  .tv-wrap .caption{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
 
-  /* ТАЙМЛАЙН */
-  .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+  /* ТАЙМЛАЙН — компактный, в рамке */
+  .timeline-box{
+    border:1px solid var(--line);border-radius:18px;
+    background:var(--card);padding:20px 22px;margin-top:18px;
+    box-shadow:0 10px 30px rgba(46,31,20,.08);
+  }
+  .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
   .timeline a{
     text-decoration:none;color:var(--ink);
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:18px 14px;transition:all .25s;display:flex;flex-direction:column;gap:8px;
-    min-height:120px;
+    background:rgba(255,247,234,.7);border:1px solid var(--line);border-radius:12px;
+    padding:12px 12px;transition:all .25s;display:flex;flex-direction:column;gap:6px;
+    min-height:88px;
   }
-  .timeline a:hover{border-color:var(--amber);transform:translateY(-4px);background:rgba(217,130,43,.12)}
-  .timeline .yr{font-size:12px;color:var(--terra);letter-spacing:.1em;font-weight:600}
-  .timeline .tt{font-size:14px;font-weight:600;line-height:1.3}
+  .timeline a:hover{border-color:var(--amber);transform:translateY(-3px);background:rgba(217,130,43,.14)}
+  .timeline .yr{font-size:11px;color:var(--terra);letter-spacing:.08em;font-weight:600}
+  .timeline .tt{font-size:13px;font-weight:600;line-height:1.3}
 
   .kicker{
     font-size:12px;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--terra);font-weight:600;margin-bottom:8px;
+    color:var(--terra);font-weight:600;margin-bottom:4px;
   }
 
   /* ЧАСТИ */
-  .part-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .part-head{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
   .part-head.reverse .txt{order:2}
-  .part-head .txt h2{font-size:clamp(24px,3vw,42px);margin-bottom:18px}
-  .part-head .txt p{color:var(--muted);font-size:clamp(15px,1.35vw,18px);margin-bottom:14px}
+  .part-head .txt h2{font-size:clamp(22px,2.6vw,38px);margin-bottom:14px}
+  .part-head .txt p{color:var(--muted);font-size:clamp(14px,1.25vw,17px);margin-bottom:12px}
   .part-head .pic{
-    aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+    aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--line);
     background:linear-gradient(135deg,#EAD7B7,#D9C39C);display:flex;align-items:center;justify-content:center;
     position:relative;
   }
@@ -142,16 +163,15 @@ html
   .part-head .pic .ph{font-size:13px;color:var(--muted);text-align:center;padding:20px}
 
   .fact{
-    margin-top:36px;background:linear-gradient(135deg,rgba(217,130,43,.14),rgba(107,112,92,.10));
-    border:1px solid var(--line);border-radius:18px;padding:28px 30px;
+    margin-top:28px;background:linear-gradient(135deg,rgba(217,130,43,.14),rgba(107,112,92,.10));
+    border:1px solid var(--line);border-radius:16px;padding:22px 24px;
   }
-  .fact .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:10px;font-weight:600}
-  .fact p{color:var(--ink);font-size:clamp(15px,1.4vw,18px)}
+  .fact .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:8px;font-weight:600}
+  .fact p{color:var(--ink);font-size:clamp(14px,1.3vw,17px)}
 
-  /* Галерея */
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
   .gallery .g{
-    aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+    aspect-ratio:1/1;border-radius:12px;overflow:hidden;border:1px solid var(--line);
     background:linear-gradient(135deg,#EAD7B7,#D9C39C);display:flex;align-items:center;justify-content:center;
     transition:transform .3s;
   }
@@ -161,13 +181,12 @@ html
 
   /* Интерактивы */
   .interactive{
-    margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;
+    margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;
   }
-  .interactive h3{font-size:clamp(18px,2vw,26px);margin-bottom:8px}
-  .interactive .hint{color:var(--muted);font-size:14px;margin-bottom:22px}
+  .interactive h3{font-size:clamp(17px,1.8vw,24px);margin-bottom:6px}
+  .interactive .hint{color:var(--muted);font-size:13px;margin-bottom:18px}
 
-  /* VHS tracking */
-  .vhs{position:relative;max-width:640px;margin:0 auto;border-radius:14px;overflow:hidden;background:#1c130a;aspect-ratio:16/9}
+  .vhs{position:relative;max-width:620px;margin:0 auto;border-radius:14px;overflow:hidden;background:#1c130a;aspect-ratio:16/9}
   .vhs .frame{
     position:absolute;inset:0;
     background:
@@ -187,7 +206,7 @@ html
     position:absolute;left:12px;bottom:10px;font-size:12px;letter-spacing:.14em;
     color:#ffcf7a;text-shadow:0 0 8px rgba(0,0,0,.8);font-weight:600;
   }
-  .track-row{display:flex;align-items:center;gap:16px;margin-top:22px;max-width:640px;margin-left:auto;margin-right:auto}
+  .track-row{display:flex;align-items:center;gap:16px;margin-top:18px;max-width:620px;margin-left:auto;margin-right:auto}
   .track-row label{font-size:12px;letter-spacing:.16em;color:var(--terra);text-transform:uppercase;white-space:nowrap;font-weight:600}
   .track-row input[type=range]{
     -webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:999px;
@@ -199,8 +218,7 @@ html
     box-shadow:0 0 0 4px rgba(217,130,43,.25);
   }
 
-  /* Слайдер аналог vs цифра */
-  .compare{position:relative;max-width:760px;margin:0 auto;border-radius:14px;overflow:hidden;aspect-ratio:16/9;user-select:none;touch-action:none;cursor:ew-resize}
+  .compare{position:relative;max-width:720px;margin:0 auto;border-radius:14px;overflow:hidden;aspect-ratio:16/9;user-select:none;touch-action:none;cursor:ew-resize}
   .compare .layer{position:absolute;inset:0}
   .compare .analog{
     background:
@@ -228,8 +246,7 @@ html
   .compare .tag.l{left:14px;color:#ffcf7a;text-shadow:0 1px 6px rgba(0,0,0,.6)}
   .compare .tag.r{right:14px;color:#2E1F14;text-shadow:0 1px 6px rgba(255,247,234,.6)}
 
-  /* Калькулятор памяти */
-  .calc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .calc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
   .calc-btns button{
     font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
     padding:10px 18px;border-radius:999px;border:1px solid var(--line);
@@ -237,23 +254,22 @@ html
   }
   .calc-btns button.active{background:var(--amber);color:#2E1F14;border-color:var(--amber)}
   .calc-result{
-    display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;
-    background:rgba(255,247,234,.7);border-radius:16px;padding:22px;border:1px solid var(--line);
+    display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;
+    background:rgba(255,247,234,.7);border-radius:14px;padding:18px;border:1px solid var(--line);
   }
-  .calc-visual{height:150px;display:flex;align-items:center;justify-content:center}
-  .calc-desc h4{font-size:18px;margin-bottom:8px}
-  .calc-desc p{color:var(--muted);font-size:15px}
+  .calc-visual{height:140px;display:flex;align-items:center;justify-content:center}
+  .calc-desc h4{font-size:17px;margin-bottom:6px}
+  .calc-desc p{color:var(--muted);font-size:14px}
 
-  /* Мини-тест камера/ИИ */
-  .guess{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .guess .card{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#1c130a}
+  .guess{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .guess .card{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#1c130a}
   .guess .vid{aspect-ratio:16/10;position:relative;overflow:hidden}
   .guess .vid .loop{position:absolute;inset:0;animation:loopmove 6s ease-in-out infinite alternate}
   .guess .vid.v1 .loop{background:radial-gradient(circle at 30% 40%,#D9822Baa,#3a2a1a 70%)}
   .guess .vid.v2 .loop{background:radial-gradient(circle at 70% 60%,#6B705Caa,#3a2a1a 70%)}
   .guess .vid.v3 .loop{background:radial-gradient(circle at 50% 30%,#B5532Aaa,#3a2a1a 70%)}
   @keyframes loopmove{0%{transform:scale(1.05) translate(0,0)}100%{transform:scale(1.15) translate(-6px,4px)}}
-  .guess .btns{display:flex;gap:8px;padding:12px}
+  .guess .btns{display:flex;gap:8px;padding:10px}
   .guess .btns button{
     flex:1;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
     padding:8px;border-radius:10px;border:1px solid rgba(255,247,234,.25);
@@ -262,48 +278,54 @@ html
   .guess .btns button:hover{border-color:var(--amber)}
   .guess .btns button.ok{background:rgba(107,112,92,.4);border-color:var(--olive);color:var(--cream)}
   .guess .btns button.no{background:rgba(181,83,42,.45);border-color:var(--terra);color:var(--cream)}
-  .guess .res{padding:0 12px 12px;font-size:12px;color:#EAD7B7;min-height:34px}
+  .guess .res{padding:0 10px 10px;font-size:12px;color:#EAD7B7;min-height:30px}
 
-  /* Квиз */
-  .quiz{margin-top:30px;display:flex;flex-direction:column;gap:18px}
-  .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-  .q .qt{font-weight:600;margin-bottom:12px;font-size:16px}
-  .q .opts{display:flex;flex-direction:column;gap:8px}
+  .quiz{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .q .qt{font-weight:600;margin-bottom:10px;font-size:15px}
+  .q .opts{display:flex;flex-direction:column;gap:6px}
   .q .opts button{
     text-align:left;font-family:inherit;font-size:14px;cursor:pointer;
-    padding:10px 14px;border-radius:10px;border:1px solid var(--line);
+    padding:9px 12px;border-radius:10px;border:1px solid var(--line);
     background:transparent;color:var(--ink);transition:all .2s;
   }
   .q .opts button:hover{border-color:var(--amber)}
   .q .opts button.ok{background:rgba(107,112,92,.22);border-color:var(--olive)}
   .q .opts button.no{background:rgba(181,83,42,.18);border-color:var(--terra)}
-  .quiz-result{margin-top:8px;font-size:15px;color:var(--terra);font-weight:600;min-height:24px}
+  .quiz-result{margin-top:6px;font-size:15px;color:var(--terra);font-weight:600;min-height:22px}
 
-  /* Музеи */
-  .museums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  /* Музеи с кликабельными рамками */
+  .museums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
   .museum{
-    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;
-    transition:all .25s;text-decoration:none;color:var(--ink);display:block;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;
+    transition:all .25s;text-decoration:none;color:var(--ink);display:block;overflow:hidden;
   }
-  .museum:hover{border-color:var(--amber);transform:translateY(-4px)}
-  .museum .city{font-size:12px;color:var(--terra);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;font-weight:600}
-  .museum h4{font-size:16px;margin-bottom:8px;font-family:'Inter',sans-serif;font-weight:600}
-  .museum p{font-size:13px;color:var(--muted)}
+  .museum:hover{border-color:var(--amber);transform:translateY(-4px);box-shadow:0 12px 24px rgba(46,31,20,.15)}
+  .museum .thumb{
+    height:110px;background:linear-gradient(135deg,#EAD7B7,#D9C39C);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .museum .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .museum .thumb .ph{font-size:12px;color:var(--muted)}
+  .museum .body{padding:14px 16px 16px}
+  .museum .city{font-size:11px;color:var(--terra);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+  .museum h4{font-size:15px;margin-bottom:6px;font-family:'Inter',sans-serif;font-weight:600}
+  .museum p{font-size:12px;color:var(--muted)}
+  .museum .go{display:inline-block;margin-top:8px;font-size:12px;color:var(--amber);font-weight:600}
 
-  /* Финал */
-  .final{text-align:center;padding:18vh 0}
-  .final h2{font-size:clamp(26px,3.4vw,46px);margin-bottom:24px}
+  .final{text-align:center;padding:12vh 0}
+  .final h2{font-size:clamp(24px,3vw,42px);margin-bottom:20px}
   .final blockquote{
-    max-width:60ch;margin:0 auto;font-size:clamp(16px,1.6vw,22px);
-    color:var(--muted);font-style:italic;border-left:2px solid var(--amber);padding-left:20px;text-align:left;
+    max-width:60ch;margin:0 auto;font-size:clamp(15px,1.5vw,20px);
+    color:var(--muted);font-style:italic;border-left:2px solid var(--amber);padding-left:18px;text-align:left;
   }
   .final blockquote strong{color:var(--ink);font-style:normal}
 
-  footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted);font-size:13px}
+  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:13px}
 
-  /* Адаптив */
   @media(max-width:900px){
-    .cover{grid-template-columns:1fr;padding-top:14vh}
+    section{padding:4vh 0}
+    .cover{grid-template-columns:1fr;padding-top:4vh}
     .part-head{grid-template-columns:1fr}
     .part-head.reverse .txt{order:0}
     .timeline{grid-template-columns:1fr 1fr}
@@ -312,6 +334,7 @@ html
     .museums{grid-template-columns:1fr}
     .calc-result{grid-template-columns:1fr}
     nav.dots{display:none}
+    .tv-legs{gap:40px}
   }
 </style>
 </head>
@@ -330,33 +353,34 @@ html
   <a href="#final"><span>Заключение</span></a>
 </nav>
 
-<!-- ОБЛОЖКА -->
+<!-- ОБЛОЖКА: текст на столе + телевизор на столе -->
 <section id="cover" class="wrap">
   <div class="cover">
-    <div>
+    <div class="text">
       <h1>История технологий видеозаписи: от магнитной ленты до нейросетей</h1>
       <p class="sub">Как мы прошли путь от тяжеленных катушек с плёнкой, которые были доступны только телестудиям, до генерации видео по текстовому запросу без всякой камеры.</p>
     </div>
     <div class="tv-wrap">
-      <div class="tv">
-        <div class="screen"></div>
-      </div>
-      <div class="stand"></div>
+      <div class="tv"><div class="screen"></div></div>
+      <div class="tv-legs"><span></span><span></span></div>
+      <div class="tv-table"></div>
       <div class="caption">Кадры из старых фильмов · эфир продолжается</div>
     </div>
   </div>
 </section>
 
-<!-- ТАЙМЛАЙН -->
+<!-- ТАЙМЛАЙН в рамке, компактный -->
 <section id="timeline" class="wrap fade">
-  <div class="kicker">Таймлайн</div>
-  <h2 style="font-size:clamp(24px,3vw,40px)">Пять эпох одной технологии</h2>
-  <div class="timeline">
-    <a href="#p1"><span class="yr">1950-е</span><span class="tt">Эпоха «Аналога»: магнитная лента</span></a>
-    <a href="#p2"><span class="yr">1970–80-е</span><span class="tt">Война форматов: VHS против Betamax</span></a>
-    <a href="#p3"><span class="yr">2000-е</span><span class="tt">Цифровая революция: DVD</span></a>
-    <a href="#p4"><span class="yr">2010-е</span><span class="tt">Видео в кармане: смартфоны и YouTube</span></a>
-    <a href="#p5"><span class="yr">2020-е</span><span class="tt">Эпоха ИИ: видео без камеры</span></a>
+  <div class="timeline-box">
+    <div class="kicker">Таймлайн</div>
+    <h2 style="font-size:clamp(20px,2.4vw,32px)">Пять эпох одной технологии</h2>
+    <div class="timeline">
+      <a href="#p1"><span class="yr">1950-е</span><span class="tt">Эпоха «Аналога»: магнитная лента</span></a>
+      <a href="#p2"><span class="yr">1970–80-е</span><span class="tt">Война форматов: VHS против Betamax</span></a>
+      <a href="#p3"><span class="yr">2000-е</span><span class="tt">Цифровая революция: DVD</span></a>
+      <a href="#p4"><span class="yr">2010-е</span><span class="tt">Видео в кармане: смартфоны и YouTube</span></a>
+      <a href="#p5"><span class="yr">2020-е</span><span class="tt">Эпоха ИИ: видео без камеры</span></a>
+    </div>
   </div>
 </section>
 
@@ -399,7 +423,6 @@ html
     <div class="g"><img src="https://picsum.photos/500/500?random=35" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Домашний просмотр</div>'"></div>
   </div>
 
-  <!-- Интерактив: трекинг VHS -->
   <div class="interactive">
     <h3>Настрой трекинг</h3>
     <p class="hint">Потяни ползунок TRACKING, чтобы выровнять изображение и увидеть скрытый кадр из культового фильма 80-х.</p>
@@ -435,7 +458,6 @@ html
     <div class="g"><img src="https://picsum.photos/500/500?random=45" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Пульт DVD</div>'"></div>
   </div>
 
-  <!-- Интерактив: сравнение аналог vs цифра -->
   <div class="interactive">
     <h3>Аналог vs Цифра</h3>
     <p class="hint">Потяни шторку, чтобы сравнить размытое изображение с VHS и эталонную резкость DVD.</p>
@@ -466,7 +488,6 @@ html
     <div class="g"><img src="https://picsum.photos/500/500?random=55" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Видеоблогер</div>'"></div>
   </div>
 
-  <!-- Интерактив: калькулятор памяти -->
   <div class="interactive">
     <h3>Где хранится ваша память?</h3>
     <p class="hint">Выбери год и посмотри, сколько места заняли бы 100 часов семейного видео.</p>
@@ -506,7 +527,6 @@ html
     <div class="g"><img src="https://picsum.photos/500/500?random=65" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Кадр из генерации</div>'"></div>
   </div>
 
-  <!-- Интерактив: камера или нейросеть -->
   <div class="interactive">
     <h3>Камера или нейросеть?</h3>
     <p class="hint">Три коротких фрагмента. Угадай, какой снят оператором, а какой сгенерирован ИИ.</p>
@@ -533,52 +553,56 @@ html
 <!-- ЗАКЛЮЧЕНИЕ -->
 <section id="final" class="wrap fade">
   <div class="kicker">Заключение</div>
-  <h2 style="font-size:clamp(24px,3vw,40px);margin-bottom:20px">Проверь себя: от магнита до нейросети</h2>
+  <h2 style="font-size:clamp(22px,2.6vw,36px);margin-bottom:18px">Проверь себя: от магнита до нейросети</h2>
 
   <div class="quiz" id="quiz">
     <div class="q" data-correct="0">
       <div class="qt">1. Какой формат победил в «войне форматов» 1970–1980-х годов?</div>
-      <div class="opts">
-        <button>VHS</button><button>Betamax</button><button>MiniDV</button>
-      </div>
+      <div class="opts"><button>VHS</button><button>Betamax</button><button>MiniDV</button></div>
     </div>
     <div class="q" data-correct="0">
       <div class="qt">2. Почему первые видеомагнитофоны (например, Ampex) не продавались для дома?</div>
-      <div class="opts">
-        <button>Они весили десятки килограммов и стоили как автомобиль</button>
-        <button>Их запрещали продавать</button>
-        <button>Для них не было фильмов</button>
-      </div>
+      <div class="opts"><button>Они весили десятки килограммов и стоили как автомобиль</button><button>Их запрещали продавать</button><button>Для них не было фильмов</button></div>
     </div>
     <div class="q" data-correct="0">
       <div class="qt">3. Что стало главным преимуществом перехода на DVD и цифру?</div>
-      <div class="opts">
-        <button>Отсутствие помех и мгновенная перемотка</button>
-        <button>Диски можно было сгибать</button>
-        <button>На них помещалось 100 часов видео</button>
-      </div>
+      <div class="opts"><button>Отсутствие помех и мгновенная перемотка</button><button>Диски можно было сгибать</button><button>На них помещалось 100 часов видео</button></div>
     </div>
     <div class="q" data-correct="0">
       <div class="qt">4. Что нужно для создания видео в эпоху нейросетей (Sora, Runway)?</div>
-      <div class="opts">
-        <button>Только текстовое описание (промпт)</button>
-        <button>Магнитная лента</button>
-        <button>Профессиональный камкордер</button>
-      </div>
+      <div class="opts"><button>Только текстовое описание (промпт)</button><button>Магнитная лента</button><button>Профессиональный камкордер</button></div>
     </div>
     <div class="quiz-result" id="quizResult"></div>
   </div>
 
-  <h2 style="font-size:clamp(22px,2.6vw,34px);margin:60px 0 6px">Музеи, где можно увидеть технику</h2>
+  <h2 style="font-size:clamp(20px,2.2vw,30px);margin:44px 0 6px">Музеи, где можно увидеть технику</h2>
   <div class="museums">
-    <a class="museum" href="#" target="_blank" rel="noopener">
-      <div class="city">Москва</div><h4>Музей телевидения и радио</h4><p>Коллекция студийной техники, включая первые видеомагнитофоны.</p>
+    <a class="museum" href="https://yandex.ru/maps/?text=Музей+телевидения+и+радио+Москва" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://picsum.photos/600/300?random=71" alt="Музей телевидения и радио" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото музея</div>'"></div>
+      <div class="body">
+        <div class="city">Москва</div>
+        <h4>Музей телевидения и радио</h4>
+        <p>Коллекция студийной техники, включая первые видеомагнитофоны.</p>
+        <span class="go">Открыть на Яндекс.Картах →</span>
+      </div>
     </a>
-    <a class="museum" href="#" target="_blank" rel="noopener">
-      <div class="city">Санкт-Петербург</div><h4>Музей кино и видеотехники</h4><p>От киноплёнки до бытовых видеокассет и DVD.</p>
+    <a class="museum" href="https://yandex.ru/maps/?text=Музей+кино+и+видеотехники+Санкт-Петербург" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://picsum.photos/600/300?random=72" alt="Музей кино и видеотехники" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото музея</div>'"></div>
+      <div class="body">
+        <div class="city">Санкт-Петербург</div>
+        <h4>Музей кино и видеотехники</h4>
+        <p>От киноплёнки до бытовых видеокассет и DVD.</p>
+        <span class="go">Открыть на Яндекс.Картах →</span>
+      </div>
     </a>
-    <a class="museum" href="#" target="_blank" rel="noopener">
-      <div class="city">Интернет</div><h4>Виртуальные коллекции</h4><p>Онлайн-архивы форматов VHS, Betamax и MiniDV.</p>
+    <a class="museum" href="https://yandex.ru/maps/?text=виртуальный+музей+видеотехники" target="_blank" rel="noopener">
+      <div class="thumb"><img src="https://picsum.photos/600/300?random=73" alt="Виртуальные коллекции" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото музея</div>'"></div>
+      <div class="body">
+        <div class="city">Интернет</div>
+        <h4>Виртуальные коллекции</h4>
+        <p>Онлайн-архивы форматов VHS, Betamax и MiniDV.</p>
+        <span class="go">Открыть на Яндекс.Картах →</span>
+      </div>
     </a>
   </div>
 
@@ -591,7 +615,6 @@ html
 <footer>Лонгрид · История технологий видеозаписи · учебный проект</footer>
 
 <script>
-/* ---------- Прогресс чтения ---------- */
 const progress = document.getElementById('progress');
 window.addEventListener('scroll', () => {
   const h = document.documentElement.scrollHeight - window.innerHeight;
@@ -599,15 +622,11 @@ window.addEventListener('scroll', () => {
   progress.style.width = p + '%';
 });
 
-/* ---------- Появление секций ---------- */
 const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('in');
-  });
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
 }, { threshold: 0.15 });
 document.querySelectorAll('.fade').forEach(el => io.observe(el));
 
-/* ---------- Активная точка в навигации ---------- */
 const dotLinks = document.querySelectorAll('nav.dots a');
 const sections = [...dotLinks].map(a => document.querySelector(a.getAttribute('href')));
 const dotIO = new IntersectionObserver((entries) => {
@@ -620,7 +639,6 @@ const dotIO = new IntersectionObserver((entries) => {
 }, { threshold: 0.4 });
 sections.forEach(s => s && dotIO.observe(s));
 
-/* ---------- VHS tracking ---------- */
 const tracking = document.getElementById('tracking');
 const vhsFrame = document.getElementById('vhsFrame');
 const vhsLabel = document.getElementById('vhsLabel');
@@ -634,7 +652,6 @@ tracking.addEventListener('input', () => {
   vhsLabel.textContent = 'TRACKING: ' + (t >= 0.92 ? 'LOCKED · кадр найден' : Math.round(v));
 });
 
-/* ---------- Слайдер аналог/цифра ---------- */
 const compare = document.getElementById('compare');
 const digitalLayer = document.getElementById('digitalLayer');
 const divider = document.getElementById('divider');
@@ -652,7 +669,6 @@ compare.addEventListener('pointermove', (e) => { if (dragging) setCompare(e.clie
 compare.addEventListener('pointerup', () => { dragging = false; });
 compare.addEventListener('pointercancel', () => { dragging = false; });
 
-/* ---------- Калькулятор памяти ---------- */
 const calcData = {
   1985: {
     title: '1985 · Книжный шкаф с VHS',
@@ -703,7 +719,6 @@ document.querySelectorAll('.calc-btns button').forEach(btn => {
 });
 renderCalc(1985);
 
-/* ---------- Мини-тест камера/ИИ ---------- */
 document.querySelectorAll('#guess .card').forEach(card => {
   const correct = card.dataset.answer;
   const res = card.querySelector('.res');
@@ -722,7 +737,6 @@ document.querySelectorAll('#guess .card').forEach(card => {
   });
 });
 
-/* ---------- Квиз ---------- */
 const quiz = document.getElementById('quiz');
 const quizResult = document.getElementById('quizResult');
 let answered = 0, correctCount = 0;
@@ -735,10 +749,7 @@ quiz.querySelectorAll('.q').forEach(q => {
       q.dataset.done = '1';
       answered++;
       if (idx === correctIdx) { btn.classList.add('ok'); correctCount++; }
-      else {
-        btn.classList.add('no');
-        buttons[correctIdx].classList.add('ok');
-      }
+      else { btn.classList.add('no'); buttons[correctIdx].classList.add('ok'); }
       if (answered === quiz.querySelectorAll('.q').length) {
         quizResult.textContent = `Результат: ${correctCount} из ${answered} правильных.`;
       }
