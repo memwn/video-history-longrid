@@ -73,61 +73,33 @@ html
   .fade{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
   .fade.in{opacity:1;transform:none}
 
-  /* ОБЛОЖКА: стол + телевизор */
+  /* ОБЛОЖКА: заголовок без рамки + гифка-телевизор на общей полке */
   .cover{
-    min-height:90vh;display:grid;grid-template-columns:1.05fr 1fr;
-    align-items:center;gap:40px;padding-top:6vh;
+    min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding-top:6vh;
   }
-  .cover .text{
-    position:relative;background:linear-gradient(180deg,var(--wood),var(--wood2));
-    border-radius:18px;padding:38px 34px;color:var(--cream);
-    box-shadow:0 24px 50px rgba(46,31,20,.35), inset 0 1px 0 rgba(255,255,255,.12);
+  .cover-row{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;
   }
-  .cover .text::before{
-    content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
-    background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 10px);
-    opacity:.5;
+  .cover .text h1{font-size:clamp(28px,3.6vw,54px);font-weight:800}
+  .cover .sub{font-size:clamp(14px,1.3vw,19px);color:var(--muted);margin-top:16px;max-width:46ch}
+  .tv-wrap{
+    display:flex;justify-content:center;align-items:flex-end;
   }
-  .cover h1{font-size:clamp(26px,3.4vw,50px);font-weight:800;position:relative}
-  .cover .sub{font-size:clamp(14px,1.3vw,18px);color:#F3E3C8;margin-top:18px;max-width:46ch;position:relative}
-
-  /* Телевизор на столе */
-  .tv-wrap{display:flex;flex-direction:column;align-items:center;gap:0}
-  .tv{
-    width:100%;max-width:420px;aspect-ratio:16/10;border-radius:18px 18px 8px 8px;
-    background:#3a2a1a;border:1px solid var(--line);
-    box-shadow:0 24px 48px rgba(46,31,20,.4), inset 0 0 60px rgba(0,0,0,.55);
-    position:relative;overflow:hidden;z-index:2;
+  .tv-screen{
+    width:100%;max-width:460px;border-radius:14px;overflow:hidden;
+    background:#1a130b;border:10px solid #3a2a1a;
+    box-shadow:0 24px 48px rgba(46,31,20,.35), inset 0 0 40px rgba(0,0,0,.5);
+    aspect-ratio:16/10;
   }
-  .tv::after{
-    content:"";position:absolute;inset:0;border-radius:18px 18px 8px 8px;
-    background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);
-    pointer-events:none;
-  }
-  .tv .screen{
-    position:absolute;inset:10px;border-radius:12px;overflow:hidden;
-    background:linear-gradient(135deg,#5a4326,#2a1c10);
-    animation:tvpan 9s ease-in-out infinite alternate;
-  }
-  @keyframes tvpan{0%{background-position:0 0}100%{background-position:100% 100%}}
-  .tv .screen::before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at 30% 40%,rgba(242,169,59,.45),transparent 55%),
-               radial-gradient(circle at 70% 60%,rgba(181,83,42,.4),transparent 55%);
-    mix-blend-mode:screen;animation:flicker 3.5s infinite;
-  }
-  @keyframes flicker{0%,100%{opacity:.9}50%{opacity:.6}}
-  .tv-legs{display:flex;gap:60px;z-index:1;margin-top:-6px}
-  .tv-legs span{width:14px;height:26px;background:#3a2a1a;border-radius:0 0 6px 6px;box-shadow:0 6px 10px rgba(0,0,0,.25)}
-  .tv-table{
-    width:100%;max-width:460px;height:18px;border-radius:8px;
+  .tv-screen img{width:100%;height:100%;object-fit:cover;display:block}
+  /* общая полка под заголовком и ТВ */
+  .shelf{
+    margin-top:10px;height:18px;border-radius:8px;
     background:linear-gradient(180deg,var(--wood),var(--wood2));
     box-shadow:0 10px 20px rgba(46,31,20,.3);
-    margin-top:0;
   }
-  .tv-wrap .caption{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
 
-  /* ТАЙМЛАЙН — компактный, в рамке */
+  /* ТАЙМЛАЙН */
   .timeline-box{
     border:1px solid var(--line);border-radius:18px;
     background:var(--card);padding:20px 22px;margin-top:18px;
@@ -170,6 +142,7 @@ html
   .fact p{color:var(--ink);font-size:clamp(14px,1.3vw,17px)}
 
   .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+  .gallery.three{grid-template-columns:repeat(3,1fr)}
   .gallery .g{
     aspect-ratio:1/1;border-radius:12px;overflow:hidden;border:1px solid var(--line);
     background:linear-gradient(135deg,#EAD7B7,#D9C39C);display:flex;align-items:center;justify-content:center;
@@ -188,19 +161,14 @@ html
 
   .vhs{position:relative;max-width:620px;margin:0 auto;border-radius:14px;overflow:hidden;background:#1c130a;aspect-ratio:16/9}
   .vhs .frame{
-    position:absolute;inset:0;
-    background:
-      radial-gradient(circle at 50% 50%,#5a4326,#1c130a 70%),
-      repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);
+    position:absolute;inset:0;background-size:cover;background-position:center;
     filter:blur(6px) contrast(1.2) saturate(.6);
     transition:filter .15s linear;
   }
   .vhs .frame::after{
     content:"";position:absolute;inset:0;
     background:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 2px,transparent 2px 6px);
-    mix-blend-mode:overlay;
-    opacity:var(--noise,1);
-    transition:opacity .15s linear;
+    mix-blend-mode:overlay;opacity:var(--noise,1);transition:opacity .15s linear;
   }
   .vhs .label{
     position:absolute;left:12px;bottom:10px;font-size:12px;letter-spacing:.14em;
@@ -219,19 +187,9 @@ html
   }
 
   .compare{position:relative;max-width:720px;margin:0 auto;border-radius:14px;overflow:hidden;aspect-ratio:16/9;user-select:none;touch-action:none;cursor:ew-resize}
-  .compare .layer{position:absolute;inset:0}
-  .compare .analog{
-    background:
-      radial-gradient(circle at 40% 45%,#5a4326,#1c130a 75%),
-      repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 2px,transparent 2px 5px);
-    filter:blur(3px) saturate(.5) contrast(.9);
-  }
-  .compare .digital{
-    background:
-      radial-gradient(circle at 60% 55%,#ffd59a,#D9822B 40%,#6B705C 90%);
-    filter:saturate(1.3) contrast(1.1);
-    clip-path:inset(0 0 0 50%);
-  }
+  .compare .layer{position:absolute;inset:0;background-size:cover;background-position:center}
+  .compare .analog{filter:blur(3px) saturate(.5) contrast(.9)}
+  .compare .digital{filter:saturate(1.3) contrast(1.1);clip-path:inset(0 0 0 50%)}
   .compare .divider{
     position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--cream);
     box-shadow:0 0 14px rgba(255,247,234,.8);transform:translateX(-50%);pointer-events:none;
@@ -264,11 +222,7 @@ html
   .guess{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   .guess .card{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#1c130a}
   .guess .vid{aspect-ratio:16/10;position:relative;overflow:hidden}
-  .guess .vid .loop{position:absolute;inset:0;animation:loopmove 6s ease-in-out infinite alternate}
-  .guess .vid.v1 .loop{background:radial-gradient(circle at 30% 40%,#D9822Baa,#3a2a1a 70%)}
-  .guess .vid.v2 .loop{background:radial-gradient(circle at 70% 60%,#6B705Caa,#3a2a1a 70%)}
-  .guess .vid.v3 .loop{background:radial-gradient(circle at 50% 30%,#B5532Aaa,#3a2a1a 70%)}
-  @keyframes loopmove{0%{transform:scale(1.05) translate(0,0)}100%{transform:scale(1.15) translate(-6px,4px)}}
+  .guess .vid img{width:100%;height:100%;object-fit:cover;display:block}
   .guess .btns{display:flex;gap:8px;padding:10px}
   .guess .btns button{
     flex:1;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
@@ -294,38 +248,29 @@ html
   .q .opts button.no{background:rgba(181,83,42,.18);border-color:var(--terra)}
   .quiz-result{margin-top:6px;font-size:15px;color:var(--terra);font-weight:600;min-height:22px}
 
-  /* Музеи с кликабельными рамками */
-  .museums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+  /* Музеи */
+  .museums{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
   .museum{
     background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;
     transition:all .25s;text-decoration:none;color:var(--ink);display:block;overflow:hidden;
   }
   .museum:hover{border-color:var(--amber);transform:translateY(-4px);box-shadow:0 12px 24px rgba(46,31,20,.15)}
   .museum .thumb{
-    height:110px;background:linear-gradient(135deg,#EAD7B7,#D9C39C);
+    height:150px;background:linear-gradient(135deg,#EAD7B7,#D9C39C);
     display:flex;align-items:center;justify-content:center;overflow:hidden;
   }
   .museum .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .museum .thumb .ph{font-size:12px;color:var(--muted)}
   .museum .body{padding:14px 16px 16px}
   .museum .city{font-size:11px;color:var(--terra);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;font-weight:600}
   .museum h4{font-size:15px;margin-bottom:6px;font-family:'Inter',sans-serif;font-weight:600}
   .museum p{font-size:12px;color:var(--muted)}
   .museum .go{display:inline-block;margin-top:8px;font-size:12px;color:var(--amber);font-weight:600}
 
-  .final{text-align:center;padding:12vh 0}
-  .final h2{font-size:clamp(24px,3vw,42px);margin-bottom:20px}
-  .final blockquote{
-    max-width:60ch;margin:0 auto;font-size:clamp(15px,1.5vw,20px);
-    color:var(--muted);font-style:italic;border-left:2px solid var(--amber);padding-left:18px;text-align:left;
-  }
-  .final blockquote strong{color:var(--ink);font-style:normal}
-
   footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:13px}
 
   @media(max-width:900px){
     section{padding:4vh 0}
-    .cover{grid-template-columns:1fr;padding-top:4vh}
+    .cover-row{grid-template-columns:1fr}
     .part-head{grid-template-columns:1fr}
     .part-head.reverse .txt{order:0}
     .timeline{grid-template-columns:1fr 1fr}
@@ -334,7 +279,6 @@ html
     .museums{grid-template-columns:1fr}
     .calc-result{grid-template-columns:1fr}
     nav.dots{display:none}
-    .tv-legs{gap:40px}
   }
 </style>
 </head>
@@ -353,23 +297,23 @@ html
   <a href="#final"><span>Заключение</span></a>
 </nav>
 
-<!-- ОБЛОЖКА: текст на столе + телевизор на столе -->
+<!-- ОБЛОЖКА -->
 <section id="cover" class="wrap">
   <div class="cover">
-    <div class="text">
-      <h1>История технологий видеозаписи: от магнитной ленты до нейросетей</h1>
-      <p class="sub">Как мы прошли путь от тяжеленных катушек с плёнкой, которые были доступны только телестудиям, до генерации видео по текстовому запросу без всякой камеры.</p>
+    <div class="cover-row">
+      <div class="text">
+        <h1>История технологий видеозаписи: от магнитной ленты до нейросетей</h1>
+        <p class="sub">Как мы прошли путь от тяжёлых катушек с плёнкой, которые были доступны только телестудиям, до генерации видео по текстовому запросу без всякой камеры.</p>
+      </div>
+      <div class="tv-wrap">
+        <div class="tv-screen"><img src="photo/tv.gif" alt="Старый телевизор"></div>
+      </div>
     </div>
-    <div class="tv-wrap">
-      <div class="tv"><div class="screen"></div></div>
-      <div class="tv-legs"><span></span><span></span></div>
-      <div class="tv-table"></div>
-      <div class="caption">Кадры из старых фильмов · эфир продолжается</div>
-    </div>
+    <div class="shelf"></div>
   </div>
 </section>
 
-<!-- ТАЙМЛАЙН в рамке, компактный -->
+<!-- ТАЙМЛАЙН -->
 <section id="timeline" class="wrap fade">
   <div class="timeline-box">
     <div class="kicker">Таймлайн</div>
@@ -392,17 +336,11 @@ html
       <p>В 1950-х годах видеозапись выглядела совсем не так, как мы привыкли. Сигнал записывался на магнитный слой огромных катушек с лентой. Картинка получалась зернистой и не слишком чёткой, а сами бобины весили так много, что управляться с ними в одиночку было непросто.</p>
       <p>Работать с таким форматом было настоящим испытанием для телеинженеров. Запись нельзя было быстро перемотать в нужное место, тонкая лента периодически рвалась прямо во время эфира, а со временем магнитный слой осыпался, и ценные кадры стирались навсегда.</p>
     </div>
-    <div class="pic"><img src="https://picsum.photos/800/600?random=11" alt="Съёмки в 1950-х" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото: съёмки в 1950-х</div>'"></div>
+    <div class="pic"><img src="photo/part1-main.jpg" alt="Ampex"></div>
   </div>
   <div class="fact">
     <div class="k">Интересный факт: машина по цене автомобиля</div>
     <p>Первые видеомагнитофоны (например, знаменитый Ampex) весили десятки и сотни килограммов, занимали половину комнаты и стоили как новый автомобиль. О покупке домой не могло быть и речи — такие аппараты стояли исключительно на крупных телестудиях.</p>
-  </div>
-  <div class="gallery">
-    <div class="g"><img src="https://picsum.photos/500/500?random=21" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Катушка с лентой</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=22" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Телестудия</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=23" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Магнитофон Ampex</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=24" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Инженер за работой</div>'"></div>
   </div>
 </section>
 
@@ -414,20 +352,20 @@ html
       <p>В 1970-х годах инженеры спрятали капризную магнитную ленту внутрь пластикового корпуса — так на свет появились видеокассеты. Впервые в истории видео перестало быть привилегией телеканалов и пришло в обычные квартиры.</p>
       <p>Люди начали массово записывать любимые телепередачи, обмениваться фильмами и снимать семейную хронику на первые бытовые камеры. Видеомагнитофон мгновенно превратился в главный центр притяжения в каждой гостиной, открыв эпоху домашних кинопросмотров и видеопрокатов.</p>
     </div>
-    <div class="pic"><img src="https://picsum.photos/800/600?random=31" alt="VHS и Betamax" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото: видеокассеты VHS и Betamax</div>'"></div>
+    <div class="pic"><img src="photo/part2-main.jpg" alt="Telefunken"></div>
   </div>
   <div class="gallery">
-    <div class="g"><img src="https://picsum.photos/500/500?random=32" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Кассета VHS</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=33" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Видеомагнитофон</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=34" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Видеопрокат</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=35" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Домашний просмотр</div>'"></div>
+    <div class="g"><img src="photo/part2-g1.jpg" alt="Betamax"></div>
+    <div class="g"><img src="photo/part2-g2.jpg" alt="Электроника ВМ12"></div>
+    <div class="g"><img src="photo/part2-g3.jpg" alt="VHS"></div>
+    <div class="g"><img src="photo/part2-g4.jpg" alt="D-VHS"></div>
   </div>
 
   <div class="interactive">
     <h3>Настрой трекинг</h3>
     <p class="hint">Потяни ползунок TRACKING, чтобы выровнять изображение и увидеть скрытый кадр из культового фильма 80-х.</p>
     <div class="vhs">
-      <div class="frame" id="vhsFrame"></div>
+      <div class="frame" id="vhsFrame" style="background-image:url('photo/tracking.jpg')"></div>
       <div class="label" id="vhsLabel">TRACKING: --</div>
     </div>
     <div class="track-row">
@@ -445,25 +383,25 @@ html
       <p>На рубеже веков видео перестало быть магнитным. На смену громоздким кассетам пришли блестящие лазерные диски DVD и компактные цифровые кассеты MiniDV, где изображение записывалось уже не магнитными волнами, а цифровым сигналом.</p>
       <p>Вместе с лентой исчезли и вечные спутники аналоговой эпохи — рябь, полосы и «снег» на экране. Качество картинки стало идеальным, а перематывать фильм на нужную сцену теперь можно было мгновенно, одним нажатием кнопки на пульте.</p>
     </div>
-    <div class="pic"><img src="https://picsum.photos/800/600?random=41" alt="DVD и MiniDV" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото: DVD-диск и кассета MiniDV</div>'"></div>
+    <div class="pic"><img src="photo/part3-main.jpg" alt="Sony DCR-DVD200"></div>
   </div>
   <div class="fact">
     <div class="k">Интересный факт: рождение файла</div>
     <p>Переход на цифру стал поворотным моментом в истории медиа: именно тогда видео отвязалось от физического носителя и превратилось в компьютерные данные. Файлы, которые можно скопировать тысячу раз без единой потери качества.</p>
   </div>
   <div class="gallery">
-    <div class="g"><img src="https://picsum.photos/500/500?random=42" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>DVD-диск</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=43" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Цифровая камера</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=44" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>MiniDV</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=45" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Пульт DVD</div>'"></div>
+    <div class="g"><img src="photo/part3-g1.jpg" alt="mini-DV"></div>
+    <div class="g"><img src="photo/part3-g2.jpg" alt="DVD-камкордер"></div>
+    <div class="g"><img src="photo/part3-g3.jpg" alt="Lumix"></div>
+    <div class="g"><img src="photo/part3-g4.jpg" alt="Камера"></div>
   </div>
 
   <div class="interactive">
     <h3>Аналог vs Цифра</h3>
     <p class="hint">Потяни шторку, чтобы сравнить размытое изображение с VHS и эталонную резкость DVD.</p>
     <div class="compare" id="compare">
-      <div class="layer analog"></div>
-      <div class="layer digital" id="digitalLayer"></div>
+      <div class="layer analog" style="background-image:url('photo/compare.jpg')"></div>
+      <div class="layer digital" id="digitalLayer" style="background-image:url('photo/compare.jpg')"></div>
       <div class="divider" id="divider"></div>
       <div class="tag l">Аналог · VHS</div>
       <div class="tag r">Цифра · DVD</div>
@@ -479,13 +417,13 @@ html
       <p>В 2000-х годах случилась настоящая демократизация съёмки: мобильный телефон объединился с камерой, а появление YouTube подарило каждому человеку собственную телестудию. Записывать и показывать видео миру теперь мог абсолютно любой, у кого в кармане лежал смартфон.</p>
       <p>Видео окончательно превратилось в лёгкий поток данных. Ролики научились сжимать без заметной потери качества, за секунду загружать в облако и отправлять друзьям в мессенджерах на другой конец света. Мы перестали заставлять полки коробками с кассетами и дисками — вся наша видеотека переехала в цифру.</p>
     </div>
-    <div class="pic"><img src="https://picsum.photos/800/600?random=51" alt="Смартфон и YouTube" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото: смартфон с YouTube</div>'"></div>
+    <div class="pic"><img src="photo/part4-main.jpg" alt="Смартфоны"></div>
   </div>
   <div class="gallery">
-    <div class="g"><img src="https://picsum.photos/500/500?random=52" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Смартфон</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=53" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>YouTube 2010</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=54" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Облако</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=55" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Видеоблогер</div>'"></div>
+    <div class="g"><img src="photo/part4-g1.jpg" alt="2000–2007"></div>
+    <div class="g"><img src="photo/part4-g2.jpg" alt="Siemens C62"></div>
+    <div class="g"><img src="photo/part4-g3.jpg" alt="Nokia E61i"></div>
+    <div class="g"><img src="photo/part4-g4.jpg" alt="Nokia N95"></div>
   </div>
 
   <div class="interactive">
@@ -514,17 +452,17 @@ html
       <p>В 2020-х годах индустрия пережила самый радикальный перелом со времён изобретения кинематографа. Нейросети вроде Sora, Runway и их наследников научились генерировать фотореалистичные ролики просто по текстовому описанию. Чтобы снять кино, больше не нужны ни актёры, ни свет, ни сама камера.</p>
       <p>Видео сделало полный круг и вернулось к своей чисто математической сути. Сегодня кадр на экране — это уже не обязательно отпечаток реального света на плёнке или матрице. Это просто набор нулей и единиц, сгенерированный алгоритмом по вашей фантазии.</p>
     </div>
-    <div class="pic"><img src="https://picsum.photos/800/600?random=61" alt="Эпоха ИИ" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото: генерация видео нейросетью</div>'"></div>
+    <div class="pic"><img src="photo/part5-main.jpg" alt="Нейросети"></div>
   </div>
   <div class="fact">
     <div class="k">Где граница реальности?</div>
     <p>Если любой сюжет, репортаж или историческую сцену можно сгенерировать строчкой кода за пару минут, что теперь считать реальностью? И можем ли мы по-прежнему безоговорочно верить своим глазам, глядя на экран?</p>
   </div>
   <div class="gallery">
-    <div class="g"><img src="https://picsum.photos/500/500?random=62" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Промпт</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=63" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Sora / Runway</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=64" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Нейросеть</div>'"></div>
-    <div class="g"><img src="https://picsum.photos/500/500?random=65" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Кадр из генерации</div>'"></div>
+    <div class="g"><img src="photo/part5-g1.jpg" alt="Runway"></div>
+    <div class="g"><img src="photo/part5-g2.jpg" alt="Pika"></div>
+    <div class="g"><img src="photo/part5-g3.png" alt="KlingAI"></div>
+    <div class="g"><img src="photo/part5-g4.png" alt="AI"></div>
   </div>
 
   <div class="interactive">
@@ -532,17 +470,17 @@ html
     <p class="hint">Три коротких фрагмента. Угадай, какой снят оператором, а какой сгенерирован ИИ.</p>
     <div class="guess" id="guess">
       <div class="card" data-answer="ai">
-        <div class="vid v1"><div class="loop"></div></div>
-        <div class="btns"><button data-guess="cam">Камера</button><button data-guess="ai">Нейросеть</button></div>
-        <div class="res"></div>
-      </div>
-      <div class="card" data-answer="cam">
-        <div class="vid v2"><div class="loop"></div></div>
+        <div class="vid"><img src="photo/guess1.jpg" alt=""></div>
         <div class="btns"><button data-guess="cam">Камера</button><button data-guess="ai">Нейросеть</button></div>
         <div class="res"></div>
       </div>
       <div class="card" data-answer="ai">
-        <div class="vid v3"><div class="loop"></div></div>
+        <div class="vid"><img src="photo/guess2.jpg" alt=""></div>
+        <div class="btns"><button data-guess="cam">Камера</button><button data-guess="ai">Нейросеть</button></div>
+        <div class="res"></div>
+      </div>
+      <div class="card" data-answer="cam">
+        <div class="vid"><img src="photo/guess3.jpg" alt=""></div>
         <div class="btns"><button data-guess="cam">Камера</button><button data-guess="ai">Нейросеть</button></div>
         <div class="res"></div>
       </div>
@@ -556,59 +494,70 @@ html
   <h2 style="font-size:clamp(22px,2.6vw,36px);margin-bottom:18px">Проверь себя: от магнита до нейросети</h2>
 
   <div class="quiz" id="quiz">
-    <div class="q" data-correct="0">
+    <!-- 10 вопросов, правильные ответы не на первом месте -->
+    <div class="q" data-correct="2">
       <div class="qt">1. Какой формат победил в «войне форматов» 1970–1980-х годов?</div>
-      <div class="opts"><button>VHS</button><button>Betamax</button><button>MiniDV</button></div>
+      <div class="opts"><button>Betamax</button><button>MiniDV</button><button>VHS</button></div>
     </div>
-    <div class="q" data-correct="0">
+    <div class="q" data-correct="1">
       <div class="qt">2. Почему первые видеомагнитофоны (например, Ampex) не продавались для дома?</div>
-      <div class="opts"><button>Они весили десятки килограммов и стоили как автомобиль</button><button>Их запрещали продавать</button><button>Для них не было фильмов</button></div>
+      <div class="opts"><button>Их запрещали продавать</button><button>Они весили десятки килограммов и стоили как автомобиль</button><button>Для них не было фильмов</button></div>
     </div>
-    <div class="q" data-correct="0">
+    <div class="q" data-correct="3">
       <div class="qt">3. Что стало главным преимуществом перехода на DVD и цифру?</div>
-      <div class="opts"><button>Отсутствие помех и мгновенная перемотка</button><button>Диски можно было сгибать</button><button>На них помещалось 100 часов видео</button></div>
+      <div class="opts"><button>Диски можно было сгибать</button><button>На них помещалось 100 часов видео</button><button>Они были дешевле</button><button>Отсутствие помех и мгновенная перемотка</button></div>
     </div>
-    <div class="q" data-correct="0">
+    <div class="q" data-correct="2">
       <div class="qt">4. Что нужно для создания видео в эпоху нейросетей (Sora, Runway)?</div>
-      <div class="opts"><button>Только текстовое описание (промпт)</button><button>Магнитная лента</button><button>Профессиональный камкордер</button></div>
+      <div class="opts"><button>Магнитная лента</button><button>Профессиональный камкордер</button><button>Только текстовое описание (промпт)</button></div>
+    </div>
+    <div class="q" data-correct="1">
+      <div class="qt">5. Как назывался первый массовый советский телевизор с увеличительной линзой?</div>
+      <div class="opts"><button>Рекорд</button><button>КВН-49</button><button>Рубин</button></div>
+    </div>
+    <div class="q" data-correct="3">
+      <div class="qt">6. Какой формат кассет использовался для цифровой видеосъёмки в 2000-е?</div>
+      <div class="opts"><button>Бобины</button><button>Betamax</button><button>D-VHS</button><button>MiniDV</button></div>
+    </div>
+    <div class="q" data-correct="2">
+      <div class="qt">7. Что произошло с видео после появления смартфонов и YouTube?</div>
+      <div class="opts"><button>Оно стало доступно только студиям</button><button>Оно исчезло с рынка</button><button>Оно стало потоком данных и доступно каждому</button></div>
+    </div>
+    <div class="q" data-correct="1">
+      <div class="qt">8. Что означает термин «трекинг» в VHS-магнитофонах?</div>
+      <div class="opts"><button>Громкость звука</button><button>Настройка положения видеоголовок для устранения помех</button><button>Скорость перемотки</button></div>
+    </div>
+    <div class="q" data-correct="3">
+      <div class="qt">9. Какие нейросети упомянуты как примеры генерации видео?</div>
+      <div class="opts"><button>Photoshop и Illustrator</button><button>WinRAR и Total Commander</button><button>Telegram и WhatsApp</button><button>Sora и Runway</button></div>
+    </div>
+    <div class="q" data-correct="2">
+      <div class="qt">10. В чём главная особенность эпохи ИИ-видео?</div>
+      <div class="opts"><button>Нужны актёры и свет</button><button>Нужна плёнка</button><button>Видео генерируется по текстовому описанию без камеры</button></div>
     </div>
     <div class="quiz-result" id="quizResult"></div>
   </div>
 
   <h2 style="font-size:clamp(20px,2.2vw,30px);margin:44px 0 6px">Музеи, где можно увидеть технику</h2>
   <div class="museums">
-    <a class="museum" href="https://yandex.ru/maps/?text=Музей+телевидения+и+радио+Москва" target="_blank" rel="noopener">
-      <div class="thumb"><img src="https://picsum.photos/600/300?random=71" alt="Музей телевидения и радио" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото музея</div>'"></div>
+    <a class="museum" href="https://yandex.ru/maps/org/muzey_radio_i_televideniya_dedushkinogo_cherdaka/33094247792?si=m1m39b949fvdu9gzmqxvy6w044" target="_blank" rel="noopener">
+      <div class="thumb"><img src="photo/museum%201.jpg" alt="Музей радио и телевидения"></div>
       <div class="body">
         <div class="city">Москва</div>
-        <h4>Музей телевидения и радио</h4>
-        <p>Коллекция студийной техники, включая первые видеомагнитофоны.</p>
+        <h4>Музей радио и телевидения «Дедушкиного чердака»</h4>
+        <p>Интерактивная экспозиция: КВН-49, студийная техника и камеры.</p>
         <span class="go">Открыть на Яндекс.Картах →</span>
       </div>
     </a>
-    <a class="museum" href="https://yandex.ru/maps/?text=Музей+кино+и+видеотехники+Санкт-Петербург" target="_blank" rel="noopener">
-      <div class="thumb"><img src="https://picsum.photos/600/300?random=72" alt="Музей кино и видеотехники" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото музея</div>'"></div>
+    <a class="museum" href="https://yandex.ru/maps/org/pavilyon_36_muzey_kino/25407159814?si=m1m39b949fvdu9gzmqxvy6w044" target="_blank" rel="noopener">
+      <div class="thumb"><img src="photo/museum2.jpg" alt="Музей кино"></div>
       <div class="body">
-        <div class="city">Санкт-Петербург</div>
-        <h4>Музей кино и видеотехники</h4>
-        <p>От киноплёнки до бытовых видеокассет и DVD.</p>
+        <div class="city">Москва</div>
+        <h4>Музей кино (ВДНХ, павильон 36)</h4>
+        <p>История отечественного кинематографа, плёнка и техника.</p>
         <span class="go">Открыть на Яндекс.Картах →</span>
       </div>
     </a>
-    <a class="museum" href="https://yandex.ru/maps/?text=виртуальный+музей+видеотехники" target="_blank" rel="noopener">
-      <div class="thumb"><img src="https://picsum.photos/600/300?random=73" alt="Виртуальные коллекции" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>Фото музея</div>'"></div>
-      <div class="body">
-        <div class="city">Интернет</div>
-        <h4>Виртуальные коллекции</h4>
-        <p>Онлайн-архивы форматов VHS, Betamax и MiniDV.</p>
-        <span class="go">Открыть на Яндекс.Картах →</span>
-      </div>
-    </a>
-  </div>
-
-  <div class="final">
-    <h2>От физики к чистой математике</h2>
-    <blockquote>От тяжёлых катушек с магнитной лентой до генерации видео искусственным интеллектом — мы прошли огромный путь от законов физики к чистой математике и цифровому коду.<br><br><strong>«Технологии меняются, но суть остаётся — мы хотим сохранять моменты. Просто теперь для этого нам не нужна плёнка».</strong></blockquote>
   </div>
 </section>
 
